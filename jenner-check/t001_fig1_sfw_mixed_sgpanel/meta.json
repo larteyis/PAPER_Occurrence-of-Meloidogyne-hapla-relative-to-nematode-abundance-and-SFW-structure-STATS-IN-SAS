@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_fig1_sfw_mixed_sgpanel",
+  "source_file": "Lartey et al_Fig1_SFW.sas",
+  "source_blob_sha": "38a6e364432c5ef75be5bf179e222752189efc3c",
+  "source_commit": "31f502be3766ae036f83a08b8a576c2c0140f503",
+  "notes": "Fig1 script copied unmodified: PROC MIXED SI/EI models, merged LS-means, PROC SGPANEL lattice of SI vs EI with error bars. Inline datalines used as is."
+}

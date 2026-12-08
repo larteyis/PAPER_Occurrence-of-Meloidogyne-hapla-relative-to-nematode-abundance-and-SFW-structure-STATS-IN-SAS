@@ -1,0 +1,291 @@
+                                                   The Jenner System               16:43 Tuesday, December 8, 2026     1
+
+                                                 The GLIMMIX Procedure
+                                                   Model Information                    
+
+                                Data Set                   WORK.AG                      
+                                Response Variable          LHV                          
+                                Response Distribution      Gaussian                     
+                                Link Function              Identity                     
+                                Variance Function          Default                      
+                                Variance Matrix            Not blocked                  
+                                Estimation Technique       Restricted Maximum Likelihood
+                                Degrees of Freedom Method  Containment                  
+
+                                                Class Level Information                
+
+                                Class       Levels  Values                             
+                                --------  --------  -----------------------------------
+                                FIELD           15  1 10 11 12 13 14 15 2 3 4 5 6 7 8 9
+                                MHAPLA           2  0 1                                
+
+                                         Number of Observations Read        75
+                                         Number of Observations Used        75
+
+                                                       Dimensions           
+
+                                            G-side Cov. Parameters         1
+                                            R-side Cov. Parameters         1
+                                            Columns in X                   3
+                                            Columns in Z                  15
+                                            Subjects (Blocks in V)         1
+                                            Max Obs per Subject           75
+
+                                               Optimization Information           
+
+                                     Optimization Technique      Dual Quasi-Newton
+                                     Parameters in Optimization                  1
+                                     Lower Boundaries                            1
+                                     Upper Boundaries                            0
+                                     Fixed Effects                        Profiled
+                                     Residual Variance                    Profiled
+                                     Starting From                            Data
+
+                                                   Iteration History                          
+
+                                                               Objective                   Max
+                          Iteration  Restarts  Evaluations      Function      Change  Gradient
+                          ---------  --------  -----------  ------------  ----------  --------
+                                  0         0            1  245.19055334           .  4.484364
+                                  1         0            3  244.89223748  0.29831587  0.681909
+                                  2         0            3  244.88354795  0.00868953  0.127903
+                                  3         0            3  244.88321747  0.00033048  0.004846
+                                  4         0            3  244.88321699  0.00000048  0.000036
+                                  5         0            3  244.88321699  0.00000000         0
+
+                                     Convergence criterion (GCONV=1E-8) satisfied.
+
+
+                                                     Fit Statistics          
+
+                                           -2 Res Log Likelihood       244.88
+                                           AIC  (smaller is better)    248.88
+                                           AICC (smaller is better)    249.05
+                                           BIC  (smaller is better)    250.30
+                                           CAIC (smaller is better)    252.30
+                                           HQIC (smaller is better)    248.87
+                                           Generalized Chi-Square       77.30
+                                           Gener. Chi-Square / DF        1.06
+
+                                            Covariance Parameter Estimates     
+
+                                        Cov Parm       Estimate  Standard Error
+                                        -------------  --------  --------------
+                                        FIELD(MHAPLA)    1.3939          0.6310
+                                        Residual         1.0589          0.1933
+
+                                            Type III Tests of Fixed Effects         
+
+                                    Effect      Num DF    Den DF   F Value    Pr > F
+                                    --------  --------  --------  --------  --------
+                                    MHAPLA           1        13      0.58    0.4597
+
+                                               MHAPLA Least Squares Means                   
+
+                            MHAPLA    Estimate  Standard Error        DF   t Value  Pr > |t|
+                            --------  --------  --------------  --------  --------  --------
+                            0           1.3067          0.5173        13      2.53    0.0253
+                            1           1.8156          0.4224        13      4.30    0.0009
+
+                             T Grouping for MHAPLA Least Squares Means (Alpha=0.05)
+                             LS-means with the same letter are not significantly different.
+
+                                       MHAPLA    Estimate
+                             --------  --------  --------
+                             A         1           1.8156
+                             A         0           1.3067
+
+                                                   The Jenner System               16:43 Tuesday, December 8, 2026     2
+
+                                                 The GLIMMIX Procedure
+                                                   Model Information                    
+
+                                Data Set                   WORK.AG                      
+                                Response Variable          LBV                          
+                                Response Distribution      Gaussian                     
+                                Link Function              Identity                     
+                                Variance Function          Default                      
+                                Variance Matrix            Not blocked                  
+                                Estimation Technique       Restricted Maximum Likelihood
+                                Degrees of Freedom Method  Containment                  
+
+                                                Class Level Information                
+
+                                Class       Levels  Values                             
+                                --------  --------  -----------------------------------
+                                FIELD           15  1 10 11 12 13 14 15 2 3 4 5 6 7 8 9
+                                MHAPLA           2  0 1                                
+
+                                         Number of Observations Read        75
+                                         Number of Observations Used        75
+
+                                                       Dimensions           
+
+                                            G-side Cov. Parameters         1
+                                            R-side Cov. Parameters         1
+                                            Columns in X                   3
+                                            Columns in Z                  15
+                                            Subjects (Blocks in V)         1
+                                            Max Obs per Subject           75
+
+                                               Optimization Information           
+
+                                     Optimization Technique      Dual Quasi-Newton
+                                     Parameters in Optimization                  1
+                                     Lower Boundaries                            1
+                                     Upper Boundaries                            0
+                                     Fixed Effects                        Profiled
+                                     Residual Variance                    Profiled
+                                     Starting From                            Data
+
+                                                   Iteration History                          
+
+                                                               Objective                   Max
+                          Iteration  Restarts  Evaluations      Function      Change  Gradient
+                          ---------  --------  -----------  ------------  ----------  --------
+                                  0         0            1  224.09938923           .  2.955087
+                                  1         0            3   223.9638466  0.13554263  0.336388
+                                  2         0            3  223.96176982  0.00207678  0.044888
+                                  3         0            3  223.96173134  0.00003848  0.000832
+                                  4         0            3  223.96173133  0.00000001         0
+
+                                     Convergence criterion (GCONV=1E-8) satisfied.
+
+
+                                                     Fit Statistics          
+
+                                           -2 Res Log Likelihood       223.96
+                                           AIC  (smaller is better)    227.96
+                                           AICC (smaller is better)    228.13
+                                           BIC  (smaller is better)    229.38
+                                           CAIC (smaller is better)    231.38
+                                           HQIC (smaller is better)    227.95
+                                           Generalized Chi-Square       58.83
+                                           Gener. Chi-Square / DF        0.81
+
+                                            Covariance Parameter Estimates     
+
+                                        Cov Parm       Estimate  Standard Error
+                                        -------------  --------  --------------
+                                        FIELD(MHAPLA)    0.9712          0.4451
+                                        Residual         0.8059          0.1471
+
+                                            Type III Tests of Fixed Effects         
+
+                                    Effect      Num DF    Den DF   F Value    Pr > F
+                                    --------  --------  --------  --------  --------
+                                    MHAPLA           1        13      0.02    0.8918
+
+                                               MHAPLA Least Squares Means                   
+
+                            MHAPLA    Estimate  Standard Error        DF   t Value  Pr > |t|
+                            --------  --------  --------------  --------  --------  --------
+                            0           3.1000          0.4344        13      7.14    <.0001
+                            1           3.1778          0.3547        13      8.96    <.0001
+
+                             T Grouping for MHAPLA Least Squares Means (Alpha=0.05)
+                             LS-means with the same letter are not significantly different.
+
+                                       MHAPLA    Estimate
+                             --------  --------  --------
+                             A         1           3.1778
+                             A         0           3.1000
+
+                                                   The Jenner System               16:43 Tuesday, December 8, 2026     3
+
+                                                 The GLIMMIX Procedure
+                                                   Model Information                    
+
+                                Data Set                   WORK.AG                      
+                                Response Variable          LFV                          
+                                Response Distribution      Gaussian                     
+                                Link Function              Identity                     
+                                Variance Function          Default                      
+                                Variance Matrix            Not blocked                  
+                                Estimation Technique       Restricted Maximum Likelihood
+                                Degrees of Freedom Method  Containment                  
+
+                                                Class Level Information                
+
+                                Class       Levels  Values                             
+                                --------  --------  -----------------------------------
+                                FIELD           15  1 10 11 12 13 14 15 2 3 4 5 6 7 8 9
+                                MHAPLA           2  0 1                                
+
+                                         Number of Observations Read        75
+                                         Number of Observations Used        75
+
+                                                       Dimensions           
+
+                                            G-side Cov. Parameters         1
+                                            R-side Cov. Parameters         1
+                                            Columns in X                   3
+                                            Columns in Z                  15
+                                            Subjects (Blocks in V)         1
+                                            Max Obs per Subject           75
+
+                                               Optimization Information           
+
+                                     Optimization Technique      Dual Quasi-Newton
+                                     Parameters in Optimization                  1
+                                     Lower Boundaries                            1
+                                     Upper Boundaries                            0
+                                     Fixed Effects                        Profiled
+                                     Residual Variance                    Profiled
+                                     Starting From                            Data
+
+                                                   Iteration History                          
+
+                                                               Objective                   Max
+                          Iteration  Restarts  Evaluations      Function      Change  Gradient
+                          ---------  --------  -----------  ------------  ----------  --------
+                                  0         0            1  227.68854884           .  6.062324
+                                  1         0            3  227.21948362  0.46906521  5.143622
+                                  2         0            3  226.98312474  0.23635888  1.479531
+                                  3         0            3   226.9538399  0.02928484  0.253608
+                                  4         0            3  226.95301972  0.00082018  0.016954
+                                  5         0            3  226.95301609  0.00000363  0.000176
+                                  6         0            3  226.95301609  0.00000000         0
+
+                                     Convergence criterion (GCONV=1E-8) satisfied.
+
+
+                                                     Fit Statistics          
+
+                                           -2 Res Log Likelihood       226.95
+                                           AIC  (smaller is better)    230.95
+                                           AICC (smaller is better)    231.12
+                                           BIC  (smaller is better)    232.37
+                                           CAIC (smaller is better)    234.37
+                                           HQIC (smaller is better)    230.94
+                                           Generalized Chi-Square       67.53
+                                           Gener. Chi-Square / DF        0.93
+
+                                            Covariance Parameter Estimates     
+
+                                        Cov Parm       Estimate  Standard Error
+                                        -------------  --------  --------------
+                                        FIELD(MHAPLA)    0.5688          0.2976
+                                        Residual         0.9251          0.1689
+
+                                            Type III Tests of Fixed Effects         
+
+                                    Effect      Num DF    Den DF   F Value    Pr > F
+                                    --------  --------  --------  --------  --------
+                                    MHAPLA           1        13      0.49    0.4982
+
+                                               MHAPLA Least Squares Means                   
+
+                            MHAPLA    Estimate  Standard Error        DF   t Value  Pr > |t|
+                            --------  --------  --------------  --------  --------  --------
+                            0           2.6300          0.3545        13      7.42    <.0001
+                            1           2.3111          0.2894        13      7.99    <.0001
+
+                             T Grouping for MHAPLA Least Squares Means (Alpha=0.05)
+                             LS-means with the same letter are not significantly different.
+
+                                       MHAPLA    Estimate
+                             --------  --------  --------
+                             A         0           2.6300
+                             A         1           2.3111
+

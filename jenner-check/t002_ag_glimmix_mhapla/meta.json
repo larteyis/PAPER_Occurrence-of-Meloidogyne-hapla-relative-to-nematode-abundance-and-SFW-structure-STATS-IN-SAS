@@ -1,0 +1,7 @@
+{
+  "bundle": "t002_ag_glimmix_mhapla",
+  "source_file": "Lartey et al Table2&4_ data_analysis.sas",
+  "source_blob_sha": "1ad7b308560148f90435c2d1ddd767a6dd338ca5",
+  "source_commit": "31f502be3766ae036f83a08b8a576c2c0140f503",
+  "notes": "Fragment of the table analysis: the agricultural data step (inline datalines) followed by the three PROC GLIMMIX mhapla models for LHV, LBV and LFV, copied unmodified."
+}

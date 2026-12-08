@@ -1,0 +1,49 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2
+3
+4          /*Isaac NEW ANALYSIS Only Agricultural*/
+5          data ag;
+6          input trt$	NO$	CODE$	REGION$	FIELD$	SOIL$	MHAPLA	REPLICATE$	HV	BV	FV	PR	OV	SUM	SFL	SFL25	S25	LHV	LBV	LFV	LPR	LOV	LSUM	LSFL	LSFL25	LS25	SI	EI	SSI	SEI	LSI	LEI;
+7          cards;
+83         ;
+NOTE: DATA WORK.AG
+
+NOTE: Processing inline DATALINES (75 lines)
+
+NOTE: The data set WORK.AG has 75 observations and 32 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+84         /*hv*/
+85         proc glimmix data=ag plots=residualpanel;
+86         class field mhapla;
+87         model Lhv =mhapla;
+88         random field(mhapla);
+89         lsmeans mhapla / lines;
+90         run;
+NOTE: PROC GLIMMIX data=WORK.AG
+
+NOTE: Convergence criterion (GCONV=1E-8) satisfied.
+91
+92         /*bv*/
+93         proc glimmix data=ag plots=residualpanel;
+94         class field mhapla;
+95         model lbv =mhapla;
+96         random field(mhapla);
+97         lsmeans mhapla / lines;
+98         run;
+NOTE: PROC GLIMMIX data=WORK.AG
+
+NOTE: Convergence criterion (GCONV=1E-8) satisfied.
+99
+100        /*fv*/
+101        proc glimmix data=ag plots=residualpanel;
+102        class field mhapla;
+103        model lfv =mhapla;
+104        random field(mhapla);
+105        lsmeans mhapla / lines;
+106        run;
+NOTE: PROC GLIMMIX data=WORK.AG
+
+NOTE: Convergence criterion (GCONV=1E-8) satisfied.

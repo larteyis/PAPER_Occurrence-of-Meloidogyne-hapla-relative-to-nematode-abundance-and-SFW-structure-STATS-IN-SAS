@@ -1,0 +1,20 @@
+{
+  "_captured_at": "2026-12-08T16:43:28.453437Z",
+  "_captured_run_id": "r_7e82a8b8629d40bd97055b680884fa9f",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set WORK.AG has 75 observations and 32 variables.",
+    "NOTE: PROC GLIMMIX data=WORK.AG",
+    "NOTE: PROC GLIMMIX data=WORK.AG",
+    "NOTE: PROC GLIMMIX data=WORK.AG"
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

@@ -1,0 +1,265 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2
+3          DATA NRKNPV_DATA;
+4          INPUT xx	COMB	RP 	RG	ST	NRKN	LU	SI	EI;
+5          cards;
+156        ;
+157
+NOTE: DATA WORK.NRKNPV_DATA
+
+NOTE: Processing inline DATALINES (150 lines)
+
+NOTE: The data set WORK.NRKNPV_DATA has 100 observations and 9 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+158        /*Part I. Input Data into SAS*/
+159
+160        proc print data=NRKNPV_DATA;
+161        run;
+NOTE: PROC PRINT data=WORK.NRKNPV_DATA
+
+
+NOTE: There were 100 observations read from the data set WORK.NRKNPV_DATA.
+NOTE: PROC PRINT elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+162
+163        /****** Part II Modeling & Graphing ******/
+164
+165        /*** Part A. Mixed Modeling for SI & EI ******/
+166
+167        proc mixed data=NRKNPV_DATA; /*SI Model*/
+168        class COMB RP;
+169        model SI=COMB/ddfm=kr;
+170        random RP;
+171        lsmeans COMB;
+172        ods output lsmeans=mymean_SI;
+173        run;
+NOTE: PROC MIXED data=WORK.NRKNPV_DATA
+
+NOTE: Estimated G matrix is not positive definite.
+174        proc print data=mymean_SI;  run;
+NOTE: PROC PRINT data=WORK.MYMEAN_SI
+
+
+NOTE: There were 20 observations read from the data set WORK.MYMEAN_SI.
+NOTE: PROC PRINT elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+175
+176
+177        proc mixed data=NRKNPV_DATA; /*EI Model*/
+178        class COMB RP;
+179        model EI=COMB/ddfm=kr;
+180        random RP;
+181        lsmeans COMB;
+182        ods output lsmeans=mymean_EI;
+183        run;
+NOTE: PROC MIXED data=WORK.NRKNPV_DATA
+
+NOTE: Estimated G matrix is not positive definite.
+184        proc print data=mymean_EI;  run;
+NOTE: PROC PRINT data=WORK.MYMEAN_EI
+
+
+NOTE: There were 20 observations read from the data set WORK.MYMEAN_EI.
+NOTE: PROC PRINT elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+185
+186
+187        /*** Part B. Prepare Data for Plotting ******/
+188
+189        data mymean_EI_1;
+190        set mymean_EI;
+191        rename Estimate=EI_Est StdErr=EI_SE;
+192        run;
+NOTE: DATA WORK.MYMEAN_EI_1
+
+
+NOTE: There were 20 observations read from the data set WORK.MYMEAN_EI.
+NOTE: The data set WORK.MYMEAN_EI_1 has 20 observations and 7 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+193        proc print; run;
+NOTE: PROC PRINT data=WORK.MYMEAN_EI_1
+
+
+NOTE: There were 20 observations read from the data set WORK.MYMEAN_EI_1.
+NOTE: PROC PRINT elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+194
+195        data mymean_SI_1;
+196        set mymean_SI;
+197        rename Estimate=SI_Est StdErr=SI_SE;
+198        run;
+NOTE: DATA WORK.MYMEAN_SI_1
+
+
+NOTE: There were 20 observations read from the data set WORK.MYMEAN_SI.
+NOTE: The data set WORK.MYMEAN_SI_1 has 20 observations and 7 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+199        proc print; run;
+NOTE: PROC PRINT data=WORK.MYMEAN_SI_1
+
+
+NOTE: There were 20 observations read from the data set WORK.MYMEAN_SI_1.
+NOTE: PROC PRINT elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+200
+201        /*Merge both EI and SI together*/
+202
+203        data mymean_EISI;
+204        set mymean_EI_1;
+205        set mymean_SI_1;
+206        run;
+NOTE: DATA WORK.MYMEAN_EISI
+
+
+NOTE: There were 20 observations read from the data set WORK.MYMEAN_EI_1.
+NOTE: There were 20 observations read from the data set WORK.MYMEAN_SI_1.
+NOTE: The data set WORK.MYMEAN_EISI has 20 observations and 9 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+207        proc print data=mymean_EISI; run;
+NOTE: PROC PRINT data=WORK.MYMEAN_EISI
+
+
+NOTE: There were 20 observations read from the data set WORK.MYMEAN_EISI.
+NOTE: PROC PRINT elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+208
+209
+210        data mymean_EISI_1;  /*add variable labels in the merged data set*/
+211        set mymean_EISI;
+212        if COMB=11 then COMB1='JackWallinga';
+213        if COMB=21 then COMB1='JackWallinga';
+214        if COMB=12 then COMB1='PZ';
+215        if COMB=22 then COMB1='PZ';
+216        if COMB=13 then COMB1='PZtwo';
+217        if COMB=23 then COMB1='PZtwo';
+218        if COMB=14 then COMB1='EB1Rone';
+219        if COMB=24 then COMB1='EB1Rone';
+220        if COMB=15 then COMB1='EB2Rtwo';
+221        if COMB=25 then COMB1='EB2Rtwo';
+222        if COMB=16 then COMB1='EB3Rthree';
+223        if COMB=26 then COMB1='EB3Rthree';
+224        if COMB=17 then COMB1='PN';
+225        if COMB=27 then COMB1='PN';
+226        if COMB=18 then COMB1='L';
+227        if COMB=28 then COMB1='L';
+228        if COMB=19 then COMB1='M';
+229        if COMB=29 then COMB1='M';
+230        if COMB=110 then COMB1='ED';
+231        if COMB=210 then COMB1='ED';
+232        if COMB=111 then COMB1='OFtwo';
+233        if COMB=211 then COMB1='OFtwo';
+234        if COMB=112 then COMB1='OBtwo';
+235        if COMB=212 then COMB1='OBtwo';
+236        if COMB=113 then COMB1='OF';
+237        if COMB=213 then COMB1='OF';
+238        if COMB=114 then COMB1='VS';
+239        if COMB=214 then COMB1='VS';
+240        if COMB=115 then COMB1='JWA';
+241        if COMB=215 then COMB1='JWA';
+242
+243
+244
+245        if COMB=11 then cpid='Agricultural';
+246        if COMB=21 then cpid='Natural';
+247        if COMB=12 then cpid='Agricultural';
+248        if COMB=22 then cpid='Natural';
+249        if COMB=13 then cpid='Agricultural';
+250        if COMB=23 then cpid='Natural';
+251        if COMB=14 then cpid='Agricultural';
+252        if COMB=24 then cpid='Natural';
+253        if COMB=15 then cpid='Agricultural';
+254        if COMB=25 then cpid='Natural';
+255        if COMB=16 then cpid='Agricultural';
+256        if COMB=26 then cpid='Natural';
+257        if COMB=17 then cpid='Agricultural';
+258        if COMB=27 then cpid='Natural';
+259        if COMB=18 then cpid='Agricultural';
+260        if COMB=28 then cpid='Natural';
+261        if COMB=19 then cpid='Agricultural';
+262        if COMB=29 then cpid='Natural';
+263        if COMB=110 then cpid='Agricultural';
+264        if COMB=210 then cpid='Natural';
+265        if COMB=111 then cpid='Agricultural';
+266        if COMB=211 then cpid='Natural';
+267        if COMB=112 then cpid='Agricultural';
+268        if COMB=212 then cpid='Natural';
+269        if COMB=113 then cpid='Agricultural';
+270        if COMB=213 then cpid='Natural';
+271        if COMB=114 then cpid='Agricultural';
+272        if COMB=214 then cpid='Natural';
+273        if COMB=115 then cpid='Agricultural';
+274        if COMB=215 then cpid='Natural';
+275
+276
+277
+278
+279        xl=SI_Est-(SI_SE)*(1.96);  /*create lower-limit error bars for x-axis*/
+280        xu=SI_Est+(SI_SE)*(1.96);  /*create upper-limit error bars for x-axis*/
+281        yl=EI_Est-(EI_SE)*(1.96);   /*create lower-limit error bars for y-axis*/
+282        yu=EI_Est+(EI_SE)*(1.96);   /*create upper-limit error bars for y-axis*/
+283        run;
+NOTE: DATA WORK.MYMEAN_EISI_1
+
+
+NOTE: There were 20 observations read from the data set WORK.MYMEAN_EISI.
+NOTE: The data set WORK.MYMEAN_EISI_1 has 20 observations and 15 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+284        proc print data=mymean_EISI_1;
+285        run;
+NOTE: PROC PRINT data=WORK.MYMEAN_EISI_1
+
+
+NOTE: There were 20 observations read from the data set WORK.MYMEAN_EISI_1.
+NOTE: PROC PRINT elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+286
+287        /*Final Stage. Plot both SI_x and EI_y */
+288
+289        ods graphics/reset=all;
+NOTE: ODS Graphics settings reset to defaults.
+NOTE: ODS Graphics image-name index reset.
+NOTE: ODS Graphics is ON (format=SVG).
+290        ods graphics/height=10in attrpriority=none border=off;
+NOTE: ODS Graphics is ON (height=10in, format=SVG).
+291        ods html style=journal image_dpi=300; /*10" & 7.5"*/
+NOTE: ODS HTML: no FILE=/BODY= given; defaulting output to sashtml.htm.
+NOTE: ODS HTML: Destination opened (file=sashtml.htm).
+292        proc sgpanel data=mymean_EISI_1 noautolegend;
+293        panelby cpid COMB1 / layout=lattice  SORT=data
+294        novarname onepanel colheaderpos=top HEADErATTRS=(Color=Black Family='Times Roman'  Size=11 Weight=Normal);
+295        refline 50 / axis=x lineattrs=(thickness=2 pattern=shortdash);
+296        refline 50 / axis=y lineattrs=(thickness=2 pattern=shortdash);
+297
+298        series x=SI_Est y=EI_Est/   ;
+299        scatter x=SI_Est y=EI_Est/ markerattrs=(symbol=CircleFilled)
+300        YERRORLOWER=yl YERRORUPPER=yu  XERRORLOWER=xl XERRORUPPER=xu Errorbarattrs=(pattern=1 thickness=0.2pct);
+301
+302        rowaxis LABEL = 'Enrichment Index (%)'  GRID
+303        LABELATTRS=(Color=Black Family='Times Roman'  Size=12 Weight=Normal)
+304         VALUEATTRS=(Color=Black Family='Times Roman' Size=10  ) VALUES = (0 TO 100 BY 50) display=(nolabel);
+305
+306        colaxis LABEL = 'Structure Index (%)' grid
+307        LABELATTRS=(Color=Black Family='Times Roman'  Size=12 Weight=Normal)
+308        VALUEATTRS=(Color=Black Family='Times Roman' Size=10) VALUES = (0 TO 100 BY 50) display=(nolabel);
+309        run;
+NOTE: PROC SGPANEL data=WORK.MYMEAN_EISI_1
+
+NOTE: Listing image output written to /tmp/work/r_205854b50c3c4bbab587eb255f80cb4c/sgpanel.svg.
